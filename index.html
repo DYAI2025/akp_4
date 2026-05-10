@@ -987,11 +987,11 @@
             <div class="bar"><i></i></div>
           </div>
           <div class="panel-dots" role="tablist" aria-label="Blätter">
-            <button type="button" data-i="0" class="active" aria-label="Blatt 1"></button>
-            <button type="button" data-i="1" aria-label="Blatt 2"></button>
-            <button type="button" data-i="2" aria-label="Blatt 3"></button>
-            <button type="button" data-i="3" aria-label="Blatt 4"></button>
-            <button type="button" data-i="4" aria-label="Blatt 5"></button>
+            <button type="button" data-i="0" class="active" aria-label="Blatt 1" aria-selected="true"></button>
+            <button type="button" data-i="1" aria-label="Blatt 2" aria-selected="false"></button>
+            <button type="button" data-i="2" aria-label="Blatt 3" aria-selected="false"></button>
+            <button type="button" data-i="3" aria-label="Blatt 4" aria-selected="false"></button>
+            <button type="button" data-i="4" aria-label="Blatt 5" aria-selected="false"></button>
           </div>
         </div>
       </aside>
@@ -1092,27 +1092,27 @@
 
     <div class="filters" id="filters" role="tablist" aria-label="Projektfilter">
       <span class="group-label">Typologie</span>
-      <button class="active" data-f="all">Alle</button>
-      <button data-f="wohnen">Wohnen</button>
-      <button data-f="pflege">Pflege &amp; Gesundheit</button>
-      <button data-f="buero">Büro &amp; Verwaltung</button>
-      <button data-f="gewerbe">Gewerbe &amp; Industrie</button>
-      <button data-f="bildung">Bildung &amp; Freizeit</button>
-      <button data-f="kultur">Kultur &amp; Öffentlichkeit</button>
-      <button data-f="sanierung">Sanierung &amp; Modernisierung</button>
-      <button data-f="wettbewerb">Wettbewerb &amp; Forschung</button>
+      <button type="button" role="tab" class="active" data-f="all" aria-selected="true">Alle</button>
+      <button type="button" role="tab" aria-selected="false" data-f="wohnen">Wohnen</button>
+      <button type="button" role="tab" aria-selected="false" data-f="pflege">Pflege &amp; Gesundheit</button>
+      <button type="button" role="tab" aria-selected="false" data-f="buero">Büro &amp; Verwaltung</button>
+      <button type="button" role="tab" aria-selected="false" data-f="gewerbe">Gewerbe &amp; Industrie</button>
+      <button type="button" role="tab" aria-selected="false" data-f="bildung">Bildung &amp; Freizeit</button>
+      <button type="button" role="tab" aria-selected="false" data-f="kultur">Kultur &amp; Öffentlichkeit</button>
+      <button type="button" role="tab" aria-selected="false" data-f="sanierung">Sanierung &amp; Modernisierung</button>
+      <button type="button" role="tab" aria-selected="false" data-f="wettbewerb">Wettbewerb &amp; Forschung</button>
       <span class="sep"></span>
       <span class="group-label">Ort</span>
-      <button data-f="berlin">Berlin</button>
-      <button data-f="deutschland">Deutschland</button>
-      <button data-f="international">International</button>
+      <button type="button" role="tab" aria-selected="false" data-f="berlin">Berlin</button>
+      <button type="button" role="tab" aria-selected="false" data-f="deutschland">Deutschland</button>
+      <button type="button" role="tab" aria-selected="false" data-f="international">International</button>
       <span class="sep"></span>
       <span class="group-label">Eingriff</span>
-      <button data-f="neubau">Neubau</button>
-      <button data-f="bestand">Bestand</button>
-      <button data-f="lowcost">Low-Cost</button>
-      <button data-f="energie">Energie / Ökologie</button>
-      <button data-f="barrierefrei">Barrierefreiheit</button>
+      <button type="button" role="tab" aria-selected="false" data-f="neubau">Neubau</button>
+      <button type="button" role="tab" aria-selected="false" data-f="bestand">Bestand</button>
+      <button type="button" role="tab" aria-selected="false" data-f="lowcost">Low-Cost</button>
+      <button type="button" role="tab" aria-selected="false" data-f="energie">Energie / Ökologie</button>
+      <button type="button" role="tab" aria-selected="false" data-f="barrierefrei">Barrierefreiheit</button>
     </div>
 
     <div class="project-grid" id="projects">
@@ -1439,10 +1439,9 @@
           <span>Datei-Upload · optional (Plan, Skizze, Foto)</span>
           <button type="button">Datei wählen</button>
         </div>
-        <!-- TODO: Datenschutztext rechtlich prüfen und ergänzen. -->
         <label class="privacy">
-          <input type="checkbox" required />
-          <span>Datenschutzbestätigung — Platzhalter. Der Datenschutztext wird vor Veröffentlichung rechtlich geprüft und ergänzt.</span>
+          <input type="checkbox" name="privacy" required />
+          <span>Ich stimme zu, dass meine Angaben zur Bearbeitung der Anfrage gespeichert und verarbeitet werden.</span>
         </label>
         <div class="submit"><button type="submit" data-cta="anfrage">Anfrage senden →</button></div>
       </form>
@@ -1482,7 +1481,11 @@
     if(i === activeIdx) return;
     activeIdx = i;
     cards.forEach(c => c.classList.toggle('active', +c.dataset.i === i));
-    dots .forEach(d => d.classList.toggle('active', +d.dataset.i === i));
+    dots .forEach(d => {
+      const selected = +d.dataset.i === i;
+      d.classList.toggle('active', selected);
+      d.setAttribute('aria-selected', String(selected));
+    });
     if(counter) counter.textContent = String(i+1).padStart(2,'0');
   }
 
@@ -1586,7 +1589,11 @@
     filters.addEventListener('click', (e)=>{
       const btn = e.target.closest('button[data-f]');
       if(!btn) return;
-      [...filters.querySelectorAll('button')].forEach(b => b.classList.toggle('active', b===btn));
+      [...filters.querySelectorAll('button')].forEach(b => {
+        const selected = b === btn;
+        b.classList.toggle('active', selected);
+        b.setAttribute('aria-selected', String(selected));
+      });
       const f = btn.dataset.f;
       [...projects.children].forEach(card => {
         const tags = (card.dataset.tags||'').split(' ');
@@ -1609,7 +1616,7 @@
     cursor.style.transform = `translate(${cx}px, ${cy}px) translate(-50%,-50%)`;
     requestAnimationFrame(loop);
   }
-  if(matchMedia('(hover:hover)').matches){
+  if(cursor && window.matchMedia('(hover:hover)').matches){
     window.addEventListener('mousemove', moveCursor);
     window.addEventListener('mouseleave', ()=> cursor.classList.remove('visible'));
     loop();
@@ -1621,11 +1628,12 @@
       el.addEventListener('mouseenter', ()=> cursor.classList.add('hover-cta'));
       el.addEventListener('mouseleave', ()=> cursor.classList.remove('hover-cta'));
     });
-  } else {
+  } else if(cursor) {
     cursor.style.display = 'none';
   }
 
   // ---------- SCROLL REVEAL ----------
+  if('IntersectionObserver' in window){
   const io = new IntersectionObserver((entries)=>{
     entries.forEach(en => {
       if(en.isIntersecting){
@@ -1641,6 +1649,7 @@
     el.style.transition = 'opacity .7s ease, transform .7s ease';
     io.observe(el);
   });
+  }
 
   // ---------- FORM ----------
   document.querySelector('form')?.addEventListener('submit', (e)=>{
