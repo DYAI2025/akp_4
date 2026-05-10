@@ -1,0 +1,15 @@
+{
+  "name": "akp-architekten-static",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static landing page for AKP Architekten, prepared for Railway deployment.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:ci": "npm test"
+  }
+}
